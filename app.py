@@ -142,10 +142,6 @@ def transform_bible_html_w_bookNames(raw_html: str) -> str:
             num_tag = soup.new_tag("span")
             num_tag["class"] = "vn"
             num_tag.string = f"{current_verse_num}"
-
-
-            # Insert 2 spaces (like a tab) before the li elements so they are indented.
-            li_tag.insert_before("  ")
             
             # Insert a space at the front of the <li> element (space will not be bolded)
             li_tag.insert(0, " ")
@@ -155,6 +151,16 @@ def transform_bible_html_w_bookNames(raw_html: str) -> str:
             
             # Increment our counter for the next line
             current_verse_num += 1
+
+    # Insert 2 spaces (like a tab) before the li elements so they are indented.
+    for li_tag in soup.find_all("li"):
+        li_tag.insert_before("  ")
+
+    # Change all <i> to <em> 
+    for i_tag in soup.find_all("i"):
+            i_tag.name = "em"
+
+    
             
     # Return the modified tree back as a clean string
     return str(soup)
@@ -190,10 +196,6 @@ def transform_bible_html(raw_html: str) -> str:
             num_tag = soup.new_tag("span")
             num_tag["class"] = "vn"
             num_tag.string = f"{current_verse_num}"
-
-
-            # Insert 2 spaces (like a tab) before the li elements so they are indented.
-            li_tag.insert_before("  ")
             
             # Insert a space at the front of the <li> element (space will not be bolded)
             li_tag.insert(0, " ")
@@ -203,6 +205,10 @@ def transform_bible_html(raw_html: str) -> str:
             
             # Increment our counter for the next line
             current_verse_num += 1
+
+    for li_tag in soup.find_all("li"):
+            # Insert 2 spaces (like a tab) before the li elements so they are indented.
+            li_tag.insert_before("  ")
             
     # Return the modified tree back as a clean string
     return str(soup)
