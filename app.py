@@ -74,6 +74,7 @@ BOOK_ABBREVS = {
     "Hebrews": "Heb",
     "James": "Jas",
     "Jude": "Jude",
+    "Revelations": "Rev",
     "Revelation": "Rev",
 }
 
